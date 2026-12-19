@@ -1,0 +1,38 @@
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+
+class Backend : public QObject {
+    Q_OBJECT
+    Q_PROPERTY(QString text READ text WRITE setText NOTIFY textChanged)
+public:
+    explicit Backend(QObject *parent = nullptr) : QObject(parent) {}
+
+    QString text() const { return m_text; }
+    void setText(const QString &t) {
+        if (t != m_text) {
+            m_text = t;
+            emit textChanged();   // 通知 QML：我变了，去刷新
+        }
+    }
+signals:
+    void textChanged();
+private:
+    QString m_text = QStringLiteral("来自 C++ 的初始内容");
+};
+
+// int main(int argc, char *argv[])
+// {
+//     QGuiApplication app(argc, argv);
+//     QQmlApplicationEngine engine;
+
+//     Backend *backend = new Backend(&app);
+//     engine.rootContext()->setContextProperty("backend", backend);
+
+//     engine.loadFromModule("file", "Main");
+
+//     // 之后随时可以改，界面自动刷新：
+//     // backend->setText("新的内容");
+
+//     return app.exec();
+// }

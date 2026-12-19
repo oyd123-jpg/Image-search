@@ -1,0 +1,31 @@
+# Qt / CMake 构建产物
+build/
+Generated/
+importedcontent/
+
+# Qt Creator / 用户本地配置
+.qtcreator/
+*.user
+CMakeLists.txt.user*
+
+# Python
+__pycache__/
+*.pyc
+python/.venv/
+.venv/
+
+# Visual Studio
+.vs/
+*.sln
+*.pyproj
+
+# 数据 / 缓存
+index_cache/
+embeddings/
+_peek/
+vector.bin
+path.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
